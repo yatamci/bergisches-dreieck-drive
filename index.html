@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="Open-World-Fahrspiel durch Wuppertal, Remscheid und Solingen auf Basis von OpenStreetMap." />
+  <title>Bergisches Dreieck Drive</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <canvas id="game" aria-label="3D-Fahrspiel"></canvas>
+  <section id="menu" class="panel menu">
+    <div class="eyebrow">WUPPERTAL · REMSCHEID · SOLINGEN</div>
+    <h1>Bergisches<br><span>Dreieck Drive</span></h1>
+    <p>Freies Fahren durch echte Straßen und Gebäudegrundrisse aus OpenStreetMap. Die Welt wird nur im Sichtbereich und in Blickrichtung vorgeladen.</p>
+    <label class="field"><span>Startstadt</span>
+      <select id="startCity">
+        <option value="wuppertal">Wuppertal – Elberfeld / B7</option>
+        <option value="remscheid">Remscheid – Zentrum</option>
+        <option value="solingen">Solingen – Zentrum</option>
+      </select>
+    </label>
+    <label class="field"><span>Grafik</span>
+      <select id="quality">
+        <option value="ultra" selected>Ultra – höchste Schärfe</option>
+        <option value="high">Hoch</option>
+        <option value="balanced">Ausgewogen</option>
+      </select>
+    </label>
+    <button id="startButton" class="primary">Losfahren</button>
+    <div class="controls-help">
+      <span><b>WASD / Pfeile</b> fahren</span><span><b>Leertaste</b> Handbremse</span>
+      <span><b>C</b> Kamera</span><span><b>H</b> Hupe</span><span><b>R</b> zurücksetzen</span><span><b>M</b> Ton an/aus</span>
+    </div>
+    <small>Kartendaten © OpenStreetMap-Mitwirkende. Gebäude sind aus echten Grundrissen generiert; Fassaden sind stilisiert, keine Street-View-Fotos.</small>
+  </section>
+
+  <div id="hud" class="hidden" aria-live="polite">
+    <div class="hud-top-left panel-lite">
+      <div id="streetName">Straße wird geladen …</div>
+      <div id="cityName">Wuppertal</div>
+      <div id="streamStatus">Welt wird gestreamt …</div>
+    </div>
+    <div class="hud-top-right panel-lite">
+      <button id="cameraButton" title="Kamera wechseln (C)">Kamera</button>
+      <button id="soundButton" title="Ton an/aus (M)">Ton</button>
+      <button id="timeButton" title="Tag/Nacht wechseln">Nacht</button>
+      <button id="rainButton" title="Regen an/aus">Regen</button>
+      <button id="resetButton" title="Auto zurücksetzen (R)">Reset</button>
+    </div>
+    <canvas id="minimap" width="220" height="220" aria-label="Minikarte"></canvas>
+    <div id="speedometer" class="panel-lite"><strong id="speedValue">0</strong><span>km/h</span><small id="fpsValue">– FPS</small></div>
+    <div id="toast" class="hidden"></div>
+    <div id="touchControls" aria-label="Touch-Steuerung">
+      <div class="touch-left"><button data-control="left" aria-label="Links lenken">◀</button><button data-control="right" aria-label="Rechts lenken">▶</button></div>
+      <div class="touch-right"><button data-control="brake" aria-label="Bremsen">▼</button><button data-control="gas" aria-label="Gas geben">▲</button></div>
+    </div>
+  </div>
+
+  <div id="fatal" class="panel hidden" role="alert">
+    <h2>Das Spiel konnte nicht starten</h2>
+    <p id="fatalText">Bitte lade die Seite neu. Falls das Problem bleibt, aktiviere WebGL bzw. Hardwarebeschleunigung im Browser.</p>
+    <button onclick="location.reload()" class="primary">Neu laden</button>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
